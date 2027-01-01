@@ -8,6 +8,7 @@
     <meta name="author" content="Sujan Chapagain">
 
     <title>Gallery & Contact | Sujan Chapagain</title>
+    <link rel="icon" type="image/png" href="Image/favicon.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,13 +17,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
     <!-- EmailJS SDK -->
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
-    <script type="text/javascript">
-       (function(){
-          emailjs.init("YOUR_PUBLIC_KEY"); // Replace with your EmailJS public key
-       })();
-    </script>
-
     <style>
 
     /* =========================================================
@@ -638,7 +632,7 @@
     <div class="profile-container">
         <img src="Image/profile.png" alt="Sujan Chapagain" class="profile-img">
         <h1>Sujan Chapagain</h1>
-        <p>Agriculture Student • Researcher • Dreamer</p>
+        <p>Agricultural Researcher • Dreamer</p>
 
         <div class="contact-links-grid" aria-label="Profile links">
             <a class="social-badge" href="https://www.linkedin.com/in/sujan-chapagain-240617140/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
@@ -708,7 +702,8 @@
                         </button>
                     </div>
 
-                    <p id="formMessage" style="display:none;"></p>
+                    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+                    <p id="formMessage" role="status" style="display:none;"></p>
                 </form>
             </div>
         </div>
@@ -728,7 +723,7 @@
         <!-- Card 1: Academic & Trainings -->
         <div class="org-card img-left">
             <div class="org-image-box" style="overflow: hidden; display: block; width: 100%; height: 260px;">
-                <a href="academic.html" style="display: block; width: 100%; height: 100%;">
+                <a href="Award.html" style="display: block; width: 100%; height: 100%;">
                     <img 
                         src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=80" 
                         alt="Academic & Trainings" 
@@ -739,12 +734,12 @@
             <div class="org-text-box">
                 <div class="org-number">01</div>
                 <h3 class="org-title">
-                    <a href="academic.html">Academic &amp; Trainings</a>
+                    <a href="Award.html">Academic &amp; Trainings</a>
                 </h3>
                 <p class="gallery-desc">
                     Workshops, seminars, trainings, and academic events that enhanced my skills and knowledge.
                 </p>
-                <a href="academic.html" class="more-btn">View More <i class="fa fa-arrow-right"></i></a>
+                <a href="Award.html" class="more-btn">View More <i class="fa fa-arrow-right"></i></a>
             </div>
         </div>
 
@@ -755,15 +750,15 @@
             <div class="org-text-box">
                 <div class="org-number">02</div>
                 <h3 class="org-title">
-                    <a href="research.html">Research &amp; Projects</a>
+                    <a href="projects.html">Research &amp; Projects</a>
                 </h3>
                 <p class="gallery-desc">
                     Research field visits, experiments, and projects showcasing scientific exploration and innovation.
                 </p>
-                <a href="research.html" class="more-btn">View More <i class="fa fa-arrow-right"></i></a>
+                <a href="projects.html" class="more-btn">View More <i class="fa fa-arrow-right"></i></a>
             </div>
             <div class="org-image-box" style="overflow: hidden; display: block; width: 100%; height: 260px;">
-                <a href="research.html" style="display: block; width: 100%; height: 100%;">
+                <a href="projects.html" style="display: block; width: 100%; height: 100%;">
                     <img 
                         src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80" 
                         alt="Research & Projects field evaluation" 
@@ -801,6 +796,8 @@
     </div>
 </section>
 
+</main>
+
 <!-- CONTACT PROFILE BLOCK (BOTTOM) -->
 <section class="contact-profile" aria-label="Contact and social media">
     <div class="contact-column">
@@ -819,7 +816,7 @@
             <a href="https://github.com/sujan4445" class="social-icon" aria-label="GitHub" target="_blank" rel="noopener"><i class="fab fa-github"></i></a>
             <a href="https://x.com/Iamsujan45" class="social-icon" aria-label="X" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter"></i></a>
             <a href="https://www.linkedin.com/in/sujan-chapagain-240617140/" target="_blank" rel="noopener" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-            <a href="https://www.researchgate.net/profile/Sujan-Chapagain-2?ev=hdr_xprf" target="_blank" rel="noopener" class="social-icon" aria-label="Research Gate"><i class="fab fa-researchgate"></i></a>
+            <a href="https://www.researchgate.net/profile/Sujan-Chapagain-2" target="_blank" rel="noopener" class="social-icon" aria-label="Research Gate"><i class="fab fa-researchgate"></i></a>
         </div>
     </div>
 </section>
@@ -834,27 +831,30 @@
     const form = document.getElementById("contactForm");
     const msg = document.getElementById("formMessage");
 
-    form.addEventListener("submit", function(e) {
+    form.addEventListener("submit", async function(e) {
         e.preventDefault();
+        const btn = form.querySelector(".btn-submit");
+        const data = Object.fromEntries(new FormData(form));
+        data._subject = "Website message: " + (data.subject || "no subject");
+        btn.disabled = true;
         msg.style.display = "block";
-        msg.textContent = "⏳ Sending...";
-        msg.style.color = "#4c78a8";
-
-        emailjs.send("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", {
-            name: document.getElementById("name").value,
-            email: document.getElementById("email").value,
-            subject: document.getElementById("subject").value,
-            message: document.getElementById("message").value
-        })
-        .then(() => {
-            msg.textContent = "✅ Message sent successfully!";
-            msg.style.color = "#2e7d32";
+        msg.textContent = "Sending...";
+        try {
+            const res = await fetch("https://formsubmit.co/ajax/chapagainsujan45@gmail.com", {
+                method: "POST",
+                headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                body: JSON.stringify(data)
+            });
+            const out = await res.json();
+            // the service can answer 200 with success "false", e.g. before activation
+            if (!res.ok || String(out.success) !== "true") throw new Error(out.message);
+            msg.textContent = "Thank you! Your message has been sent.";
             form.reset();
-        }, (error) => {
-            msg.textContent = "❌ Failed to send message. Try again.";
-            msg.style.color = "#c62828";
-            console.error("EmailJS Error:", error);
-        });
+        } catch (err) {
+            console.error(err);
+            msg.textContent = "Sorry, your message was not sent. Please write to chapagainsujan45@gmail.com.";
+        }
+        btn.disabled = false;
     });
 </script>
 
