@@ -702,8 +702,7 @@
                         </button>
                     </div>
 
-                    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-                    <p id="formMessage" role="status" style="display:none;"></p>
+                    <p id="formMessage" role="status" style="display:none;">Your email is ready. Press Send in your email app. If nothing opened, <a id="gmailLink" href="#" target="_blank" rel="noopener" style="text-decoration:underline;">open it in Gmail</a>.</p>
                 </form>
             </div>
         </div>
@@ -831,30 +830,17 @@
     const form = document.getElementById("contactForm");
     const msg = document.getElementById("formMessage");
 
-    form.addEventListener("submit", async function(e) {
+    form.addEventListener("submit", function(e) {
         e.preventDefault();
-        const btn = form.querySelector(".btn-submit");
-        const data = Object.fromEntries(new FormData(form));
-        data._subject = "Website message: " + (data.subject || "no subject");
-        btn.disabled = true;
+        const v = id => document.getElementById(id).value.trim();
+        const to = "chapagainsujan45@gmail.com";
+        const subject = encodeURIComponent(v("subject") || "Message from your website");
+        const body = encodeURIComponent(v("message") + "\n\n" + v("name") + "\n" + v("email"));
+        // many computers have no email app set up, so also offer Gmail in the browser
+        document.getElementById("gmailLink").href =
+            "https://mail.google.com/mail/?view=cm&fs=1&to=" + to + "&su=" + subject + "&body=" + body;
         msg.style.display = "block";
-        msg.textContent = "Sending...";
-        try {
-            const res = await fetch("https://formsubmit.co/ajax/chapagainsujan45@gmail.com", {
-                method: "POST",
-                headers: { "Content-Type": "application/json", "Accept": "application/json" },
-                body: JSON.stringify(data)
-            });
-            const out = await res.json();
-            // the service can answer 200 with success "false", e.g. before activation
-            if (!res.ok || String(out.success) !== "true") throw new Error(out.message);
-            msg.textContent = "Thank you! Your message has been sent.";
-            form.reset();
-        } catch (err) {
-            console.error(err);
-            msg.textContent = "Sorry, your message was not sent. Please write to chapagainsujan45@gmail.com.";
-        }
-        btn.disabled = false;
+        location.href = "mailto:" + to + "?subject=" + subject + "&body=" + body;
     });
 </script>
 
