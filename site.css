@@ -1,34 +1,43 @@
-/* Shared by every main page: menu, page width, titles, contact strip, footer.
+/* Shared by every main page: menu, page width, titles, contact strip, phone layout.
    Change something here and it changes on all pages. */
 
 html, body { max-width: 100%; }
 body { background-color: #f8f5f2; margin: 0; }
-.site-header, .site-contact, .site-footer { flex-shrink: 0; }
+.site-header, .site-contact { flex-shrink: 0; }
 
 /* ---------- Menu ---------- */
 .site-header { background: #f5efe6; border-bottom: 1px solid #d9ccbf; width: 100%; }
-.site-nav { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+.site-nav { max-width: 1320px; margin: 0 auto; padding: 0 20px; }
 .site-name, .menu-btn { display: none; }
 .site-menu { list-style: none; margin: 0; padding: 0; display: flex; justify-content: space-between; }
 .site-menu a {
     display: block; padding: 14px 8px; white-space: nowrap; text-decoration: none;
-    font: 600 19px/1.3 "Cormorant Garamond", Georgia, serif; color: #2b1a12;
+    font: 600 clamp(20px, 1.8vw, 23px)/1.3 "Cormorant Garamond", Georgia, serif; color: #2b1a12;
     border-bottom: 2px solid transparent;
 }
 .site-menu a:hover { color: #2f5f94; }
 .site-menu a[aria-current] { color: #2f5f94; border-bottom-color: #2f5f94; }
 .site-header a:focus-visible, .menu-btn:focus-visible, .site-contact a:focus-visible { outline: 2px solid #2f5f94; outline-offset: 2px; }
 
-@media (max-width: 1000px) {
-    .site-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 0 5%; }
-    .site-name { display: block; font: 600 22px/1.3 "Cormorant Garamond", Georgia, serif; color: #4a2306; text-decoration: none; padding: 12px 0; }
+/* Phones and small tablets: Menu button on the left, list opens when it is tapped */
+@media (max-width: 1040px) {
+    .site-header { position: sticky; top: 0; z-index: 100; }
+    .site-nav { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 8px 5%; }
+    .site-name { display: block; font: 600 22px/1.3 "Cormorant Garamond", Georgia, serif; color: #4a2306; text-decoration: none; padding: 6px 0; }
     .menu-btn {
-        display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; cursor: pointer;
-        font: 600 15px/1 "Montserrat", sans-serif; color: #4a2306; background: none; border: 1px solid #b9a594; border-radius: 6px;
+        display: flex; align-items: center; gap: 9px; min-height: 46px; padding: 0 16px; cursor: pointer;
+        font: 600 16px/1 "Montserrat", sans-serif; color: #fff; background: #4a2306; border: 0; border-radius: 8px;
     }
-    .site-menu { display: none; flex-basis: 100%; padding-bottom: 10px; }
+    .site-menu {
+        display: none; position: absolute; top: 100%; left: 0; z-index: 2; box-sizing: border-box;
+        width: min(300px, 82vw); max-height: calc(100vh - 62px); max-height: calc(100dvh - 62px); overflow-y: auto;
+        padding: 8px 0; background: #fffdfb; border-radius: 0 0 12px 0; box-shadow: 8px 14px 30px rgba(50, 25, 10, .28);
+    }
     .open .site-menu { display: block; }
-    .site-menu a { padding: 12px 4px; font-size: 20px; border-bottom: 1px solid #e2d7cb; }
+    /* dark layer behind the open menu; tapping it closes the menu */
+    .open::before { content: ""; position: absolute; top: 100%; left: 0; width: 100%; height: 100vh; background: rgba(30, 15, 5, .45); z-index: 1; }
+    .site-menu a { padding: 13px 22px; font-size: 21px; border-bottom: 1px solid #efe6dc; }
+    .site-menu a[aria-current] { background: #f5efe6; border-left: 4px solid #2f5f94; border-bottom-color: #efe6dc; padding-left: 18px; }
     .site-menu li:last-child a { border-bottom: 0; }
 }
 
@@ -53,7 +62,7 @@ main.page-content h1.main-title::after { content: ""; display: block; width: 70p
 .heading-line + p { margin-top: 12px; }
 .small-title:empty { display: none; }
 
-/* ---------- Contact strip and footer ---------- */
+/* ---------- Contact strip ---------- */
 .site-contact { background: #f5efe6; border-top: 1px solid #d9ccbf; width: 100%; }
 .site-contact-inner {
     box-sizing: border-box; width: min(1100px, 90%); margin: 0 auto; padding: 28px 0;
@@ -69,11 +78,94 @@ main.page-content h1.main-title::after { content: ""; display: block; width: 70p
     color: #4a2306; font-size: 17px; text-decoration: none; transition: background .2s, color .2s;
 }
 .site-social a:hover { background: #4a2306; color: #fff; }
-.site-footer { background: #4a2306; text-align: center; padding: 15px 20px; width: 100%; box-sizing: border-box; }
-.site-footer p { margin: 0; font: 400 13px/1.5 "Montserrat", sans-serif; color: #f7f3ef; }
 
 @media (max-width: 760px) {
     main.page-content, .page-content-wrapper { margin: 30px auto 44px; }
     .site-contact-inner { grid-template-columns: 1fr; text-align: center; gap: 16px; }
     .site-social { justify-content: center; }
+}
+
+/* ---------- Phone layout: readable text, easy taps ---------- */
+@media (max-width: 760px) {
+    html { -webkit-text-size-adjust: 100%; scroll-padding-top: 75px; }
+    body { color: #3f2a20; }
+    main.page-content h1, .page-content-wrapper h1, .hero-banner h1, .profile-header-banner h1 { font-size: 31px; }
+    main.page-content h1.main-title { margin-bottom: 24px; }
+    .education-heading, .publications-heading, .projects-heading, .page-heading { margin-bottom: 24px; }
+    body .small-title { font-size: 13px; letter-spacing: 2px; }
+
+    /* main reading text */
+    body .about-text p, body .project-description, body .role-list li, body .role-list li strong, body .meta-list li, body .highlights-list li,
+    body .publication-bullet, body .publication-item, body .conf-item, body .under-review-list li, body .under-review-list li *,
+    body .content-left p, body .content-left li, body .info-box p, body .gallery-desc, body .section-subtitle, body .minor-projects-list li,
+    body .projects-heading p, body .page-heading p, body .highlight-box p { font-size: 20px; line-height: 1.5; }
+    body .about-text, body .about-text p, body .project p, body .highlight-box p, body .identity .tagline,
+    body .projects-heading p, body .page-heading p, body .section-subtitle, body .gallery-desc { color: #4f3528; }
+    body .org-title, body .org-title a { font-size: 25px; line-height: 1.25; }
+
+    /* small sans-serif text */
+    body .award-desc, body .card-description, body .grant-details, body .grant-details strong, body .project-box, body .project-box strong,
+    body .grant-amount { font-size: 16px; line-height: 1.55; }
+    body .award-issuer, body .institution-tag, body .grade-badge, body .card-footer-meta span, body .award-date, body .level,
+    body .doi-link, body .publication-status, body .form-group label { font-size: 14px; letter-spacing: normal; }
+    body .doi-link { overflow-wrap: anywhere; line-height: 1.6; }
+
+    /* buttons and links big enough for a finger */
+    body .pub-doi a, body .project-card-btn, body .minor-link, body .more-btn, body .btn-submit, body .btn-reset, body .identity-button,
+    body .audio-toggle-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 0 18px; font-size: 15px; }
+    body .form-control { font-size: 17px; min-height: 48px; }   /* under 16px, iPhones zoom in on tap */
+    body .contact-form-card { padding: 20px; }
+    body #formMessage, body #formMessage a { font-size: 16px; line-height: 1.5; }
+
+    /* home */
+    body .hero { height: auto; min-height: 0; }
+    body .hero-content { padding: 38px 0; }
+    body .hero h1 { font-size: clamp(29px, 9vw, 40px); margin-bottom: 14px; }
+    body .hero-subtitle { font-size: 20px; line-height: 1.45; }
+    body .section-title { font-size: 31px; line-height: 1.15; }
+    body .about-section { padding: 30px 0 32px; }
+    body .personal-showcase { width: 90%; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    body .personal-photo-card { height: clamp(165px, 50vw, 330px); }
+    body .photo-label { left: 0; right: 0; bottom: 0; text-align: center; padding: 5px 2px; font-size: 16px; }
+    body .identity { width: 90%; }
+    body .identity-button { font-size: 19px; }
+    body .identity h2 { font-size: 31px; }
+    body .identity .role, body .identity .tagline { font-size: 20px; line-height: 1.35; }
+    body .project h3 { font-size: 24px; }
+    body .project p { font-size: 19px; line-height: 1.4; }
+    body .portfolio-grid { grid-template-columns: repeat(2, 1fr); gap: 20px 12px; }
+    body .portfolio-image { height: 125px; }
+    body .portfolio-label { font-size: 19px; line-height: 1.2; }
+    body .highlight-box { padding: 20px 18px 26px; }
+    body .quote-mark { font-size: 64px; height: 46px; }
+
+    /* education */
+    body .education-content h2 { font-size: 34px; }
+    body .institute-name, body .detail-value { font-size: 20px; }
+    body .campus-name { font-size: 18px; }
+    body .education-content .level { font-size: 13px; }
+    body .detail-label { font-size: 13px; letter-spacing: .5px; }
+
+    /* publications: full cover beside readable text */
+    body .publication-card { display: grid; grid-template-columns: 78px 1fr; gap: 14px; align-items: start; height: auto; min-height: 0; padding: 14px; }
+    body .pub-image { width: 78px; height: auto; min-height: 0; }
+    body .pub-image img { width: 100%; height: auto; object-fit: contain; display: block; }
+    body .pub-content { padding: 0; min-width: 0; }
+    body .pub-citation, body .pub-citation * { font-size: 18px; line-height: 1.4; }
+
+    /* project pages */
+    body .carousel-section { height: 270px; }
+    body .carousel-caption { font-size: 14px; line-height: 1.4; padding-left: 14px; padding-right: 52px; }
+    body .slide-counter { font-size: 13px; }
+
+    body .hero-banner { padding: 34px 5%; }
+
+    /* sports */
+    body .chapter-badge { font-size: 13px; letter-spacing: 1px; }
+    body .chapter-quote { font-size: 19px; line-height: 1.4; }
+    body .audio-status-bar, body .audio-status-bar span { font-size: 13px; }
+
+    .site-contact p { font-size: 20px; }
+    .site-contact .who { font-size: 26px; }
+    .site-contact .who + p a { display: inline-block; padding: 6px 0; }
 }

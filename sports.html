@@ -252,18 +252,19 @@
             .audio-status-bar { width: 95%; flex-direction: row; gap: 8px; font-size: 11px; padding: 6px 10px; }
         }
     </style>
-    <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="site.css?v=2">
 </head>
 
 <body>
 
 <header class="site-header">
-    <nav class="site-nav" aria-label="Main navigation">
-        <a class="site-name" href="index.html">Sujan Chapagain</a>
+    <nav class="site-nav" aria-label="Main navigation"
+        onclick="if (event.target === this &amp;&amp; this.classList.contains('open')) this.querySelector('.menu-btn').click()">
         <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-menu"
             onclick="this.setAttribute('aria-expanded', this.parentElement.classList.toggle('open'))">
             <i class="fa-solid fa-bars" aria-hidden="true"></i> Menu
         </button>
+        <a class="site-name" href="index.html">Sujan Chapagain</a>
         <ul class="site-menu" id="site-menu">
             <li><a href="index.html">Home</a></li>
             <li><a href="Education.html">Education</a></li>
@@ -407,10 +408,6 @@
         </div>
     </div>
 </section>
-
-<footer class="site-footer">
-    <p>© 2027 Sujan Chapagain. All rights reserved.</p>
-</footer>
 
 <script>
     const frames = document.querySelectorAll('.story-frame');
