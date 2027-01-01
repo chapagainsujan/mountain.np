@@ -7,6 +7,7 @@
     <meta name="author" content="Sujan Chapagain">
 
     <title>Publications | Sujan Chapagain</title>
+    <link rel="icon" type="image/png" href="favicon.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,53 +49,6 @@ a{
     color:inherit;
 }
 
-
-/* =========================================================
-   HEADER / NAVIGATION
-========================================================= */
-
-    .header{
-        width:100%;
-        background:#f5efe6;
-        border-top: none;
-        border-bottom:1px solid #d8cfc4;
-    }
-
-    .nav-container{
-        min-height:48px;
-        padding:0 20px;
-        display:flex;
-        align-items:center;
-        justify-content:center;
-    }
-
-    .nav-menu{
-        width:100%;
-        max-width:1320px;
-        display:flex;
-        align-items:center;
-        justify-content:space-between;
-        list-style:none;
-    }
-
-    .nav-menu a{
-        font-family:"Cormorant Garamond", Georgia, serif;
-        font-size:20px;
-        font-weight:600;
-        color:#13100f;
-        text-decoration:none;
-        padding:6px 10px;
-        transition:color .25s ease;
-    }
-
-    .nav-menu a:hover,
-    .nav-menu .active{
-        color:#4c78a8;
-        text-decoration:underline;
-        text-underline-offset:3px;
-    }
-
-
 /* =========================================================
    MAIN
 ========================================================= */
@@ -102,7 +56,6 @@ a{
 .page-content{
     flex:1;
 }
-
 
 /* =========================================================
    PAGE HEADING
@@ -146,7 +99,6 @@ a{
     margin:10px auto 8px;
 }
 
-
 /* =========================================================
    PUBLICATIONS SECTION
 ========================================================= */
@@ -161,7 +113,6 @@ a{
     flex-direction:column;
     gap:12px;
 }
-
 
 /* =========================================================
    UNDER REVIEW / WORKING PAPERS SECTION (NO BOX)
@@ -254,7 +205,6 @@ a{
     text-decoration-color:#000000;
 }
 
-
 /* =========================================================
    PUBLICATION CARD
 ========================================================= */
@@ -284,7 +234,6 @@ a{
 
     box-shadow:0 6px 16px rgba(77,55,43,.08);
 }
-
 
 /* =========================================================
    IMAGE FRAME
@@ -327,7 +276,6 @@ a{
     filter:saturate(1);
 }
 
-
 /* =========================================================
    CONTENT
 ========================================================= */
@@ -339,7 +287,6 @@ a{
     flex-direction:column;
     justify-content:center;
 }
-
 
 /* =========================================================
    PUBLICATION CITATION
@@ -396,7 +343,6 @@ a{
     font-style:normal;
 }
 
-
 /* =========================================================
    DOI LINK WITH SOFT COLOR
 ========================================================= */
@@ -429,164 +375,7 @@ a{
     text-decoration:none;
 }
 
-
-/* =========================================================
-   CONTACT PROFILE
-========================================================= */
-
-.contact-profile{
-    width:100%;
-
-    background:#f7f3ef;
-
-    border-top:1px solid #ddd6d0;
-
-    display:grid;
-
-    grid-template-columns:1fr 1fr 1fr;
-
-    gap:20px;
-
-    padding:20px 7%;
-}
-
-.contact-column{
-    display:flex;
-
-    flex-direction:column;
-
-    justify-content:center;
-}
-
-.contact-column h3{
-    font-family:"Cormorant Garamond",Georgia,serif;
-
-    font-size:22px;
-
-    font-weight:600;
-
-    color:#5a3b2e;
-}
-
-.email-link{
-    font-family:"Montserrat",sans-serif;
-
-    font-size:11px;
-
-    color:#73594b;
-
-    text-decoration:none;
-}
-
-.email-link:hover{
-    color:#4c78a8;
-}
-
-
-/* =========================================================
-   LOCATION
-========================================================= */
-
-.location-column{
-    text-align:center;
-}
-
-.location-column p{
-    font-family:"Cormorant Garamond",Georgia,serif;
-
-    font-size:16px;
-
-    color:#73594b;
-}
-
-
-/* =========================================================
-   SOCIAL ICONS
-========================================================= */
-
-.social-column{
-    align-items:flex-end;
-}
-
-.social-icons{
-    display:flex;
-
-    align-items:center;
-
-    gap:8px;
-}
-
-.social-icon{
-    width:34px;
-    height:34px;
-
-    display:inline-flex;
-
-    align-items:center;
-    justify-content:center;
-
-    border:1px solid #cfc4bc;
-
-    border-radius:50%;
-
-    color:#5a3b2e;
-
-    text-decoration:none;
-
-    transition:.25s ease;
-}
-
-.social-icon:hover{
-    transform:translateY(-2px);
-
-    background:#4c78a8;
-
-    color:#fff;
-
-    border-color:#4c78a8;
-}
-
-
-/* =========================================================
-   FOOTER
-========================================================= */
-
-.footer{
-    width:100%;
-
-    background:#5a3b2e;
-
-    color:#f7f3ef;
-
-    text-align:center;
-
-    padding:12px 20px;
-}
-
-.footer p{
-    font-size:11px;
-
-    letter-spacing:.4px;
-}
-
-
-/* =========================================================
-   RESPONSIVE MEDIA QUERIES
-========================================================= */
-
 @media(max-width:850px){
-
-    .nav-menu{
-        flex-wrap:wrap;
-
-        justify-content:center;
-
-        gap:2px 6px;
-    }
-
-    .nav-menu a{
-        padding:5px 6px;
-    }
 
     .publication-card{
         grid-template-columns:100px 1fr;
@@ -646,27 +435,10 @@ a{
     .pub-citation strong{
         font-size:16px;
     }
-
-    .contact-profile{
-        grid-template-columns:1fr;
-
-        text-align:center;
-
-        padding:20px;
-    }
-
-    .contact-column,
-    .social-column{
-        align-items:center;
-    }
-
-    .location-column{
-        text-align:center;
-    }
 }
+    </style>
 
-</style>
-
+    <link rel="stylesheet" href="site.css">
 </head>
 
 <body>
@@ -675,18 +447,23 @@ a{
      HEADER
 ========================================================= -->
 
-<header class="header">
-    <nav class="nav-container" aria-label="Main navigation">
-        <ul class="nav-menu">
+<header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+        <a class="site-name" href="index.html">Sujan Chapagain</a>
+        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-menu"
+            onclick="this.setAttribute('aria-expanded', this.parentElement.classList.toggle('open'))">
+            <i class="fa-solid fa-bars" aria-hidden="true"></i> Menu
+        </button>
+        <ul class="site-menu" id="site-menu">
             <li><a href="index.html">Home</a></li>
             <li><a href="Education.html">Education</a></li>
-            <li><a href="Publications.html" class="active">Publications</a></li>
+            <li><a href="Publications.html" aria-current="page">Publications</a></li>
             <li><a href="projects.html">Projects</a></li>
             <li><a href="Conferences.html">Conferences</a></li>
             <li><a href="Award.html">Awards</a></li>
             <li><a href="Affilations.html">Affiliations</a></li>
             <li><a href="Volunteering.html">Volunteering</a></li>
-            <li><a href="contact.html">Contact & Gallery</a></li>
+            <li><a href="contact.html">Contact &amp; Gallery</a></li>
         </ul>
     </nav>
 </header>
@@ -736,9 +513,9 @@ a{
                 </div>
                 <div class="pub-content">
                     <div class="pub-citation">
-                        <strong>Chapagain, S.</strong>,Poudel, S., Poudel, S., and Regmi, D
-                        <span class="paper-title">In vivo efficacy of botanical extracts against Penicillium digitatum (Pers.) Sacc. causing green mould in mandarin.</span>
-                        <span class="journal">Journal of Phytopathology</span>
+                        <strong>Chapagain, S.</strong>, Poudel, S., Poudel, S., & Rana, D.
+                        <span class="paper-title">In vivo efficacy of botanical extracts against Penicillium digitatum (Pers.) Sacc. causing green mould in mandarin (Citrus reticulata).</span>
+                        <span class="journal">Journal of Phytopathology</span>, 174(6), e70427
                         <span class="year">(2026).</span>
                     </div>
                     <div class="pub-doi">
@@ -756,9 +533,9 @@ a{
                 </div>
                 <div class="pub-content">
                     <div class="pub-citation">
-                        <strong>Chapagain, S.</strong>, Kandel, B. P., Shrestha, S., et al.
+                        <strong>Chapagain, S.</strong>, Kandel, B. P., Poudel, A., Subedi, S., Khanal, S., & Subedi, M.
                         <span class="paper-title">Screening drought tolerance capacity in wheat genotypes using physiological traits and drought tolerance indices in the mid-hills of Nepal.</span>
-                        <span class="journal">Advances in Agriculture</span>
+                        <span class="journal">Advances in Agriculture</span>, 2026(1), 4020245
                         <span class="year">(2026).</span>
                     </div>
                     <div class="pub-doi">
@@ -796,8 +573,8 @@ a{
                 </div>
                 <div class="pub-content">
                     <div class="pub-citation">
-                        <strong>Chapagain, S.</strong>, Kandel, B. P., Shrestha, S., et al.
-                        <span class="paper-title">Deciphering genetic variability and trait associations in Nepalese finger millet landraces for yield improvement.</span>
+                        <strong>Chapagain, S.</strong>, Kandel, B. P., Shrestha, S., Rana, D., & Poudel, A.
+                        <span class="paper-title">Deciphering genetic variability and trait associations in Nepalese finger millet (Eleusine coracana L. Gaertn) landraces for yield improvement.</span>
                         <span class="journal">Discover Agriculture</span>, 4, 130
                         <span class="year">(2026).</span>
                     </div>
@@ -816,7 +593,7 @@ a{
                 </div>
                 <div class="pub-content">
                     <div class="pub-citation">
-                        <strong>Chapagain, S.</strong>, Kandel, B. P., Poudel, A., et al.
+                        <strong>Chapagain, S.</strong>, Kandel, B. P., Poudel, A., Gautam, S., Nepal, S., Subedi, S., & Subedi, M.
                         <span class="paper-title">Assessment of early seedling stage indices for the selection of potential drought-tolerant bread wheat genotypes.</span>
                         <span class="journal">Discover Applied Sciences</span>, 8, 248
                         <span class="year">(2026).</span>
@@ -858,7 +635,7 @@ a{
                     <div class="pub-citation">
                         <strong>Chapagain, S.</strong>, Kandel, B. P., Adhikari, A., Poudel, A., & Kandel, M.
                         <span class="paper-title">Estimation of genetic parameters and trait association in wheat (Triticum aestivum L.) genotypes.</span>
-                        <span class="journal">Journal of the Institute of Agriculture and Animal Science</span>, 39(1), 151–155
+                        <span class="journal">Journal of the Institute of Agriculture and Animal Science</span>, 39(1), 1–12
                         <span class="year">(2025).</span>
                     </div>
                     <div class="pub-doi">
@@ -879,7 +656,7 @@ a{
                         Ghimire, U., Kandel, B. P., Poudel, A., Poudel, R., Tripathi, A., Gurung, R., & <strong>Chapagain, S.</strong>
                         <span class="paper-title">Agro-morphological characterization of maize (Zea mays) accessions in Lamjung, Nepal.</span>
                         <span class="journal">AGRIVITA, Journal of Agricultural Science</span>, 48(3), Article 4966
-                        <span class="year">(2025).</span>
+                        <span class="year">(2026).</span>
                     </div>
                     <div class="pub-doi">
                         <a href="https://doi.org/10.17503/agrivita.v48i3.4966" target="_blank" rel="noopener">
@@ -918,44 +695,29 @@ a{
      CONTACT / SOCIAL PROFILE
 ========================================================= -->
 
-<section class="contact-profile" aria-label="Contact and social media">
-    <div class="contact-column">
-        <h3>Sujan Chapagain</h3>
-        <a href="mailto:chapagainsujan45@gmail.com" class="email-link">chapagainsujan45@gmail.com</a>
-    </div>
-
-    <div class="contact-column location-column">
-        <p>Bharatpur, Nepal</p>
-        <p>Agricultural Researcher</p>
-    </div>
-
-    <div class="contact-column social-column">
-        <div class="social-icons">
-            <a href="https://scholar.google.com/citations?user=jgRf4AgAAAAJ&hl=en" class="social-icon" aria-label="Google Scholar">
-                <i class="fa-solid fa-graduation-cap"></i>
-            </a>
-            <a href="https://github.com/sujan4445" class="social-icon" aria-label="GitHub">
-                <i class="fab fa-github"></i>
-            </a>
-            <a href="https://x.com/Iamsujan45" class="social-icon" aria-label="X">
-                <i class="fa-brands fa-x-twitter"></i>
-            </a>
-            <a href="https://www.linkedin.com/in/sujan-chapagain-240617140/" target="_blank" rel="noopener" class="social-icon" aria-label="LinkedIn">
-                <i class="fab fa-linkedin-in"></i>
-            </a>
-            <a href="https://www.researchgate.net/profile/Sujan-Chapagain-2?ev=hdr_xprf" class="social-icon" aria-label="Research Gate">
-                <i class="fab fa-researchgate"></i>
-            </a>
+<section class="site-contact" aria-label="Contact and social media">
+    <div class="site-contact-inner">
+        <div>
+            <p class="who">Sujan Chapagain</p>
+            <p><a href="mailto:chapagainsujan45@gmail.com">chapagainsujan45@gmail.com</a></p>
+        </div>
+        <div>
+            <p>Agricultural Researcher</p>
+            <p>Bharatpur, Nepal</p>
+        </div>
+        <div class="site-social">
+            <a href="https://scholar.google.com/citations?user=jgRf4AgAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></a>
+            <a href="https://orcid.org/0000-0002-2037-3491" target="_blank" rel="noopener" aria-label="ORCID"><i class="fab fa-orcid" aria-hidden="true"></i></a>
+            <a href="https://www.researchgate.net/profile/Sujan-Chapagain-2" target="_blank" rel="noopener" aria-label="ResearchGate"><i class="fab fa-researchgate" aria-hidden="true"></i></a>
+            <a href="https://www.linkedin.com/in/sujan-chapagain-240617140/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+            <a href="https://github.com/sujan4445" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+            <a href="https://x.com/Iamsujan45" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
         </div>
     </div>
 </section>
 
-<!-- =========================================================
-     FOOTER
-========================================================= -->
-
-<footer class="footer">
-    <p>&copy; 2026 Sujan Chapagain</p>
+<footer class="site-footer">
+    <p>© 2027 Sujan Chapagain. All rights reserved.</p>
 </footer>
 
 </body>

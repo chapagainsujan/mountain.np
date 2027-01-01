@@ -6,6 +6,7 @@
     <meta name="description" content="Sports Gallery & Storytelling Journal — Sujan Chapagain">
     <meta name="author" content="Sujan Chapagain">
     <title>Sports | Sujan Chapagain</title>
+    <link rel="icon" type="image/png" href="favicon.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,49 +33,6 @@
         }
 
         a { color: inherit; }
-
-        /* Translucent Navigation Header */
-        .header {
-            width: 100%;
-            background: rgba(245, 239, 230, 0.92);
-            backdrop-filter: blur(8px);
-            border-top: 1px solid #000000;
-            border-bottom: 1px solid #000000;
-            z-index: 100;
-        }
-
-        .nav-container {
-            min-height: 52px;
-            padding: 0 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .nav-menu {
-            width: 100%;
-            max-width: 1320px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            list-style: none;
-        }
-
-        .nav-menu a {
-            font-family: "Cormorant Garamond", Georgia, serif;
-            font-size: 20px;
-            font-weight: 600;
-            color: #13100f;
-            text-decoration: underline;
-            text-underline-offset: 3px;
-            padding: 8px 12px;
-            transition: color .25s ease;
-        }
-
-        .nav-menu a:hover,
-        .nav-menu .active a {
-            color: #4c78a8;
-        }
 
         .page-content { flex: 1; display: flex; flex-direction: column; }
 
@@ -283,91 +241,6 @@
             border-color: #4c78a8;
         }
 
-        /* Contact & Social Section */
-        .contact-profile {
-            width: 100%;
-            background: rgba(247, 243, 239, 0.92);
-            backdrop-filter: blur(8px);
-            border-top: 1px solid #ddd6d0;
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 30px;
-            padding: 30px 7%;
-            margin-top: auto;
-        }
-
-        .contact-column {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .contact-column h3 {
-            font-family: "Cormorant Garamond", Georgia, serif;
-            font-size: 25px;
-            font-weight: 600;
-            color: #5a3b2e;
-            margin-bottom: 3px;
-        }
-
-        .email-link {
-            font-family: "Montserrat", sans-serif;
-            font-size: 11px;
-            color: #73594b;
-            text-decoration: none;
-        }
-
-        .email-link:hover { color: #4c78a8; }
-
-        .location-column { text-align: center; }
-
-        .location-column p {
-            font-family: "Cormorant Garamond", Georgia, serif;
-            font-size: 17px;
-            color: #73594b;
-        }
-
-        .social-column { align-items: flex-end; }
-
-        .social-icons {
-            display: flex;
-            align-items: center;
-            gap: 9px;
-        }
-
-        .social-icon {
-            width: 38px;
-            height: 38px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            border: 1px solid #cfc4bc;
-            border-radius: 50%;
-            color: #5a3b2e;
-            text-decoration: none;
-            transition: transform .25s ease, background .25s ease, color .25s ease, border-color .25s ease;
-        }
-
-        .social-icon:hover {
-            transform: translateY(-3px);
-            background: #4c78a8;
-            color: #fff;
-            border-color: #4c78a8;
-        }
-
-        .footer {
-            width: 100%;
-            background: #2c1a12;
-            color: #f7f3ef;
-            text-align: center;
-            padding: 15px 20px;
-        }
-
-        .footer p {
-            font-size: 11px;
-            letter-spacing: .4px;
-        }
-
        @media (max-width: 850px) {
             html, body { background-attachment: scroll; }
             .sports-heading { width: 95%; margin: 10px auto 5px; padding: 10px 15px; }
@@ -376,21 +249,22 @@
             .frame-image-box { height: 220px; min-height: unset; }
             .chapter-title { font-size: 24px; margin-bottom: 8px; }
             .chapter-quote { font-size: 15px; }
-            .nav-container { padding: 8px 10px; }
-            .nav-menu { flex-wrap: wrap; justify-content: center; gap: 4px 6px; }
-            .nav-menu a { font-size: 16px; padding: 4px 6px; }
             .audio-status-bar { width: 95%; flex-direction: row; gap: 8px; font-size: 11px; padding: 6px 10px; }
-            .contact-profile { grid-template-columns: 1fr; text-align: center; gap: 20px; padding: 24px 15px; }
-            .contact-column, .social-column { align-items: center; }
         }
     </style>
+    <link rel="stylesheet" href="site.css">
 </head>
 
 <body>
 
-<header class="header">
-    <nav class="nav-container" aria-label="Main navigation">
-        <ul class="nav-menu">
+<header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+        <a class="site-name" href="index.html">Sujan Chapagain</a>
+        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-menu"
+            onclick="this.setAttribute('aria-expanded', this.parentElement.classList.toggle('open'))">
+            <i class="fa-solid fa-bars" aria-hidden="true"></i> Menu
+        </button>
+        <ul class="site-menu" id="site-menu">
             <li><a href="index.html">Home</a></li>
             <li><a href="Education.html">Education</a></li>
             <li><a href="Publications.html">Publications</a></li>
@@ -399,7 +273,7 @@
             <li><a href="Award.html">Awards</a></li>
             <li><a href="Affilations.html">Affiliations</a></li>
             <li><a href="Volunteering.html">Volunteering</a></li>
-            <li><a href="contact.html" class="active">Contact & Gallery</a></li>
+            <li><a href="contact.html" aria-current="page">Contact &amp; Gallery</a></li>
         </ul>
     </nav>
 </header>
@@ -489,7 +363,7 @@
             <div class="frame-text">
                 <div class="chapter-badge"><i class="fa-solid fa-baseball-bat-ball"></i> Cricket • Chapter VI</div>
                 <h2 class="chapter-title">The Finalists</h2>
-                <p class="chapter-quote">"Honoring the journey to the top. Grit, sportsmanship, and unforgettable sportsmanship along the path."</p>
+                <p class="chapter-quote">"Honoring the journey to the top. Grit, teamwork, and unforgettable sportsmanship along the path."</p>
             </div>
         </article>
 
@@ -499,7 +373,7 @@
     </div>
 
     <div class="audio-status-bar">
-        <span><i class="fa-solid fa-compact-disc fa-spin"></i> Playing Peaceful Background Music</span>
+        <span><i class="fa-solid fa-compact-disc fa-spin"></i> Peaceful Background Music</span>
         <button id="audioToggleBtn" class="audio-toggle-btn">
             <i class="fa-solid fa-volume-high"></i> Play Sound
         </button>
@@ -513,47 +387,29 @@
     <source src="https://www.chosic.com/wp-content/uploads/2021/04/Reaching-Out.mp3" type="audio/mpeg">
 </audio>
 
-<section class="contact-profile" aria-label="Contact and social media">
-
-    <div class="contact-column">
-        <h3>Sujan Chapagain</h3>
-        <a href="mailto:chapagainsujan45@gmail.com" class="email-link">
-            chapagainsujan45@gmail.com
-        </a>
-    </div>
-
-    <div class="contact-column location-column">
-        <p>Bharatpur, Nepal</p>
-        <p>Agricultural Researcher</p>
-    </div>
-
-    <div class="contact-column social-column">
-        <div class="social-icons">
-            <a href="https://scholar.google.com/citations?user=jgRf4AgAAAAJ&hl=en" target="_blank" rel="noopener" aria-label="Google Scholar" class="social-icon">
-                <i class="fa-solid fa-graduation-cap"></i>
-            </a>
-            <a href="https://github.com/sujan4445" target="_blank" rel="noopener" aria-label="GitHub" class="social-icon">
-                <i class="fab fa-github"></i>
-            </a>
-            <a href="https://x.com/Iamsujan45" target="_blank" rel="noopener" aria-label="X" class="social-icon">
-                <i class="fa-brands fa-x-twitter"></i>
-            </a>
-            <a href="https://www.linkedin.com/in/sujan-chapagain-240617140/" target="_blank" rel="noopener" aria-label="LinkedIn" class="social-icon">
-                <i class="fab fa-linkedin-in"></i>
-            </a>
-            <a href="https://www.researchgate.net/profile/Sujan-Chapagain-2?ev=hdr_xprf" target="_blank" rel="noopener" aria-label="ResearchGate" class="social-icon researchgate">
-                <i class="fab fa-researchgate"></i>
-            </a>
-            <a href="https://orcid.org/0000-0002-2037-3491" target="_blank" rel="noopener" aria-label="ORCID" class="social-icon orcid">
-                <i class="fab fa-orcid"></i>
-            </a>
+<section class="site-contact" aria-label="Contact and social media">
+    <div class="site-contact-inner">
+        <div>
+            <p class="who">Sujan Chapagain</p>
+            <p><a href="mailto:chapagainsujan45@gmail.com">chapagainsujan45@gmail.com</a></p>
+        </div>
+        <div>
+            <p>Agricultural Researcher</p>
+            <p>Bharatpur, Nepal</p>
+        </div>
+        <div class="site-social">
+            <a href="https://scholar.google.com/citations?user=jgRf4AgAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></a>
+            <a href="https://orcid.org/0000-0002-2037-3491" target="_blank" rel="noopener" aria-label="ORCID"><i class="fab fa-orcid" aria-hidden="true"></i></a>
+            <a href="https://www.researchgate.net/profile/Sujan-Chapagain-2" target="_blank" rel="noopener" aria-label="ResearchGate"><i class="fab fa-researchgate" aria-hidden="true"></i></a>
+            <a href="https://www.linkedin.com/in/sujan-chapagain-240617140/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+            <a href="https://github.com/sujan4445" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+            <a href="https://x.com/Iamsujan45" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
         </div>
     </div>
-
 </section>
 
-<footer class="footer">
-    <p>© 2026 Sujan Chapagain. All rights reserved.</p>
+<footer class="site-footer">
+    <p>© 2027 Sujan Chapagain. All rights reserved.</p>
 </footer>
 
 <script>
